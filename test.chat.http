@@ -1,0 +1,25 @@
+### Start a new session
+POST http://localhost:9000/chat
+Content-Type: application/json
+
+{
+  "message": "Looking for a Data Analyst role in the Bay Area"
+}
+
+### Continue the session (replace {{session_id}} with the one returned above)
+POST http://localhost:9000/chat
+Content-Type: application/json
+
+{
+  "session_id": "5ff7f86a-cfb0-4c48-bbf3-33e87343e1e7",
+  "message": "I’d like something around 100k salary"
+}
+
+### Provide the domain and fetch jobs
+POST http://localhost:9000/chat
+Content-Type: application/json
+
+{
+  "session_id": "5ff7f86a-cfb0-4c48-bbf3-33e87343e1e7",
+  "message": "Technology"
+}

@@ -1,0 +1,185 @@
+/* 1. Full‐page black background */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+}
+
+/* 2. Center the chat card in the viewport */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 3. The card that holds header, chat, and input */
+.chat-card {
+  width: 90%;
+  max-width: 800px;
+  background: #333;            /* solid dark gray */
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Ensure all children stretch full‐width of the card */
+.chat-card > * {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 4. Header styling */
+.header {
+  padding: 2rem;
+  text-align: center;
+  background: #333;
+}
+
+.subhead {
+  margin-top: 0.5rem;
+  color: #ccc;
+}
+
+/* 5. Chat window */
+.chat-window {
+  flex: 1;
+  background: #333;
+  padding: 1rem;
+  overflow-y: auto;
+  max-height: 60vh;            /* scroll once it grows too tall */
+  word-wrap: break-word;
+}
+
+/* Make sure message text wraps inside the card */
+.message-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 6. User vs Bot bubbles */
+.message.user {
+  align-self: flex-end;
+  background: #4285f4;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  margin-bottom: 0.75rem;
+  max-width: 75%;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: #4285f4;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  margin-bottom: 0.75rem;
+  max-width: 75%;
+}
+
+/* 7. Input area */
+.input-area {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background: #333;
+}
+
+.input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+}
+
+.input-area button {
+  margin-left: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  background: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.input-area button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* subtle fade‐in for new messages */
+.message {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.3s forwards;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.95) translateY(20px); }
+  100% { opacity: 1; transform: scale(1)    translateY(0); }
+}
+.chat-card {
+  animation: popIn 0.4s ease-out;
+}
+
+/* 2) Make each header letter “float” on a loop */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+.header .logo span {
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+.header .logo span:nth-child(odd)  { animation-delay:  0s; }
+.header .logo span:nth-child(even) { animation-delay: 0.15s; }
+
+/* 3) Input focus glow */
+.input-area input:focus {
+  outline: none;
+  border-color: #4285f4;
+  box-shadow: 0 0 6px rgba(66, 133, 244, 0.6);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* 4) Button hover “pop” */
+.input-area button {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.input-area button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* 5) Message bubble subtle lift on hover */
+.message.user:hover,
+.message.bot:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 6) Staggered fade‐in for messages */
+.message {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.3s forwards;
+}
+.message:nth-child(1) { animation-delay: 0.05s; }
+.message:nth-child(2) { animation-delay: 0.10s; }
+.message:nth-child(3) { animation-delay: 0.15s; }
+/* …you can keep going or use JS to add inline delay styles when mounting… */
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
