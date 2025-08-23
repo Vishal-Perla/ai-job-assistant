@@ -1,4 +1,4 @@
-# Vishal Perla — Liba Space Take-Home Demo
+# AI JOB ASSISTANT
 
 ## Part 1: Conversational AI Job Assistant
 
